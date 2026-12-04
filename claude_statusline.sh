@@ -106,9 +106,15 @@ format_until() {
   fi
 }
 
-# Context window % and token count (rounded to nearest 1k)
-CTX_PCT=$(echo "$input" | jq -r '.context_window.used_percentage // 0' | cut -d. -f1)
+# Context % of the full window. The payload's used_percentage is relative to
+# the auto-compact threshold, not context_window_size.
 CTX_TOKENS_RAW=$(echo "$input" | jq -r '.context_window.total_input_tokens // 0')
+CTX_SIZE=$(echo "$input" | jq -r '.context_window.context_window_size // 0')
+if (( CTX_SIZE > 0 )); then
+  CTX_PCT=$(( CTX_TOKENS_RAW * 100 / CTX_SIZE ))
+else
+  CTX_PCT=0
+fi
 CTX_TOKENS="$(( (CTX_TOKENS_RAW + 500) / 1000 ))k"
 
 # Rate limits (absent when not Pro/Max or before first API call)
