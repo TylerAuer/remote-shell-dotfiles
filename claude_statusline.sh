@@ -28,7 +28,7 @@ rainbow() {
   printf '\e[0m'
 }
 
-# Color the model name by tier: Fable rainbow, Opus red, Sonnet yellow,
+# Color the model name by tier: Fable rainbow, Opus yellow, Sonnet yellow,
 # Haiku green. Matching is case-insensitive so it works on both the
 # display_name ("Opus 5") and the id ("claude-opus-5[1m]").
 color_model() {
@@ -36,14 +36,14 @@ color_model() {
   lower=$(echo "$name" | tr '[:upper:]' '[:lower:]')
   case "$lower" in
     *fable*)  rainbow "$name" ;;
-    *opus*)   printf '\e[91m%s\e[0m' "$name" ;;
+    *opus*)   printf '\e[93m%s\e[0m' "$name" ;;
     *sonnet*) printf '\e[93m%s\e[0m' "$name" ;;
     *haiku*)  printf '\e[32m%s\e[0m' "$name" ;;
     *)        printf '%s' "$name" ;;
   esac
 }
 
-# Color the effort level: max rainbow, xhigh red, high orange, medium yellow,
+# Color the effort level: max rainbow, xhigh red, high orange, medium green,
 # low green.
 color_effort() {
   local effort=$1
@@ -51,7 +51,7 @@ color_effort() {
     max)    rainbow "$effort" ;;
     xhigh)  printf '\e[91m%s\e[0m' "$effort" ;;
     high)   printf '\e[38;5;214m%s\e[0m' "$effort" ;;
-    medium) printf '\e[93m%s\e[0m' "$effort" ;;
+    medium) printf '\e[32m%s\e[0m' "$effort" ;;
     low)    printf '\e[32m%s\e[0m' "$effort" ;;
     *)      printf '%s' "$effort" ;;
   esac
