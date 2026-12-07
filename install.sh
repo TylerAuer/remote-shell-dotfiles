@@ -62,6 +62,14 @@ echo "Installed CLAUDE.md to $CLAUDE_DIR/"
 "$PERSONAL_DOTFILES_DIR/install-herdr.sh" || echo "herdr install failed — continuing" >&2
 
 ####################################################################################################
+## Install Rex #####################################################################################
+####################################################################################################
+
+# Installs/upgrades the Rex server and starts it, so the Rex Mac app can use this
+# box as a remote host. Non-fatal: a box without Rex still gets the rest.
+"$PERSONAL_DOTFILES_DIR/install-rex.sh" || echo "Rex install failed — continuing" >&2
+
+####################################################################################################
 ## Install Claude skills ###########################################################################
 ####################################################################################################
 
