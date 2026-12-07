@@ -54,14 +54,6 @@ echo "Installed CLAUDE.md to $CLAUDE_DIR/"
 "$PERSONAL_DOTFILES_DIR/install-fzf.sh" || echo "fzf install failed — continuing" >&2
 
 ####################################################################################################
-## Install herdr ###################################################################################
-####################################################################################################
-
-# Installs/upgrades herdr — https://herdr.dev. Non-fatal: a box without herdr
-# still gets the rest of the dotfiles.
-"$PERSONAL_DOTFILES_DIR/install-herdr.sh" || echo "herdr install failed — continuing" >&2
-
-####################################################################################################
 ## Install Rex #####################################################################################
 ####################################################################################################
 
@@ -88,7 +80,10 @@ if ! command -v jq >/dev/null 2>&1; then
 fi
 
 [[ -f "$SETTINGS_FILE" ]] || echo '{}' > "$SETTINGS_FILE"
-TMP_SETTINGS=$(mktemp)
+# Keep the temp file on the same filesystem as settings.json, so mv is an atomic
+# rename. Across filesystems mv unlinks and recreates the file, and fails with
+# "File exists" when a workspace startup script writes settings.json between.
+TMP_SETTINGS=$(mktemp "$SETTINGS_FILE.XXXXXX")
 trap 'rm -f "$TMP_SETTINGS"' EXIT
 if jq --arg cmd "$STATUSLINE_SCRIPT" \
       '.statusLine = {type: "command", command: $cmd}' \
